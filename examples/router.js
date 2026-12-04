@@ -259,6 +259,14 @@ const router = new VueRouter({
 			}
 		},
 		{
+			path: '/headerR',
+			name: 'headerR',
+			component: () => import('./views/headerREX.vue'),
+			meta: {
+				desc: '顶部导航'
+			}
+		},
+		{
 			path: '/iconTxtBtn',
 			name: 'iconTxtBtn',
 			component: () => import('./views/iconTxtBtnEX.vue'),

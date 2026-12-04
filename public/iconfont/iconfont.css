@@ -1,38 +1,36 @@
 @font-face {
-  font-family: "iconfont"; /* Project id 4050665 */
-  src: url('iconfont.woff2?t=1726301948117') format('woff2'),
-       url('iconfont.svg?t=1726301948117#iconfont') format('svg');
+  font-family: "exampleIconfont"; /* Project id 4050665 */
+  src: url('iconfont.woff2?t=1796111427302') format('woff2');
 }
 
-.iconfont {
-  font-family: "iconfont" !important;
+.exampleIconfont {
+  font-family: "exampleIconfont" !important;
   font-size: 16px;
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-.icon-css3:before {
+.icon-r-css3:before {
   content: "\e6bf";
 }
 
-.icon-tree2:before {
+.icon-r-tree2:before {
   content: "\e615";
 }
 
-.icon-selectScrollMore:before {
+.icon-r-selectScrollMore:before {
   content: "\e656";
 }
 
-.icon-formModal:before {
+.icon-r-formModal:before {
   content: "\e623";
 }
 
-.icon-letter-R:before {
+.icon-r-letter-R:before {
   content: "\eb8b";
 }
 
-.icon-yuyanfanyi:before {
+.icon-r-yuyanfanyi:before {
   content: "\e643";
 }
-

@@ -1,7 +1,7 @@
 <template>
 	<div class="setLang">
 		<svg class="icon i18nBt" aria-hidden="true">
-			<use xlink:href="#icon-yuyanfanyi"></use>
+			<use xlink:href="#icon-r-yuyanfanyi"></use>
 		</svg>
 		<main class="setLangBox">
 			<div class="lanLi" @click="setLan('zh')">中文</div>

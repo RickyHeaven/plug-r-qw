@@ -1,0 +1,621 @@
+/**
+ * @description HeaderR 通用顶部导航样式
+ * @author Ricky email:zhangqingcq@foxmail.com
+ * @created 2026.12.04
+ */
+
+@import '../common/color';
+@import '../common/size';
+
+.headerR {
+	position: relative;
+	width: 100%;
+	box-sizing: border-box;
+	color: #fff;
+	font-size: 14px;
+
+	.headerRBg {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background-color: @headerRBg;
+		background-image:
+			radial-gradient(circle 70px at 36% 108%, rgba(255, 255, 255, 0.1) 99%, transparent 100%),
+			linear-gradient(78deg, transparent 0 60%, rgba(255, 255, 255, 0.14) 60% 61.2%, transparent 61.2%),
+			linear-gradient(100deg, transparent 0 60%, rgba(255, 255, 255, 0.1) 60% 61%, transparent 61%),
+			linear-gradient(100deg, transparent 0 72%, rgba(255, 255, 255, 0.05) 72% 100%),
+			radial-gradient(ellipse 45% 170% at 100% 0%, rgba(0, 0, 0, 0.13), transparent 70%);
+	}
+
+	.headerRBody {
+		position: relative;
+		z-index: 1;
+		height: 100%;
+		box-sizing: border-box;
+		padding: 0 30px 0 0;
+		display: flex;
+		align-items: center;
+	}
+
+	/* 键盘操作时的焦点提示，鼠标点击与触屏不显示；颜色跟随 textColor */
+	.headerRLangCur:focus-visible,
+	.headerRUser:focus-visible,
+	.headerRToolIco:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+
+	.headerRBrand {
+		height: 100%;
+		min-width: 200px;
+		padding-right: 40px;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		flex: none;
+		overflow: hidden;
+
+		.headerRLogo {
+			padding-left: 30px;
+			font-size: 40px;
+			margin-right: 12px;
+			/* 跟随顶栏文字色，浅色背景下由 textColor 统一控制 */
+			color: inherit;
+			line-height: 1;
+			flex: none;
+		}
+
+		.headerRBrandTxt {
+			font-size: 22px;
+			font-weight: bold;
+			white-space: nowrap;
+		}
+	}
+
+	.headerRMenus {
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		align-items: center;
+
+		.headerRMenuItem {
+			min-width: 80px;
+			height: 32px;
+			padding: 0 15px;
+			margin-right: 10px;
+			box-sizing: border-box;
+			border-radius: 4px;
+			font-size: 16px;
+			font-weight: bold;
+			white-space: nowrap;
+			cursor: pointer;
+			/* 图标与文字都用弹性居中，避免两套字体行高不同带来的基线偏移 */
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			/* 触屏设备的粘滞 hover 会让菜单项一直保留悬浮底色，这里只在可悬停设备生效 */
+			@media (hover: hover) {
+				&:hover {
+					background-color: @headerRHover;
+				}
+			}
+
+			&.active {
+				background-color: @headerRActive;
+			}
+
+			/* 图标盒高统一为字号本身，作为 flex item 时与文字的居中基准一致 */
+			.headerRMenuIco {
+				margin-right: 6px;
+				font-size: 18px;
+				line-height: 1;
+			}
+
+			/*
+			 * 盒子已由弹性居中统一，但 Ionicons 字形在 em 框内整体偏下，
+			 * 墨迹仍比文字低约半个像素，这里再按字形做一次微调；
+			 * iconfont 图标字形偏上，不加此补偿
+			 */
+			.headerRMenuIco.ivu-icon {
+				position: relative;
+				top: -0.025em;
+			}
+		}
+	}
+
+	/*
+	 * 菜单自然宽度测量副本：绝对定位脱离文档流，宽度取内容最大宽度，
+	 * 只用于计算是否需要折叠，不可见且不接收交互
+	 */
+	.headerRMenusMeasure {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: max-content;
+		visibility: hidden;
+		pointer-events: none;
+		z-index: -1;
+	}
+
+	.headerRTools {
+		height: 100%;
+		margin-left: auto;
+		display: flex;
+		align-items: center;
+		flex: none;
+	}
+
+	/* 右侧自定义插槽容器，与内置工具保持相同的间距与垂直居中 */
+	.headerRSlot {
+		height: 100%;
+		margin-left: 16px;
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		flex: none;
+	}
+
+	.headerRTool {
+		position: relative;
+		margin-left: 16px;
+		display: flex;
+		align-items: center;
+
+		.headerRToolIco {
+			width: 40px;
+			height: 40px;
+			border-radius: 20px;
+			background-color: @headerRActive;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+
+			/* 图标既可能是本库 iconfont、宿主自有 iconfont，也可能是 view-design 内置图标，统一用标签选择器覆盖 */
+			& i {
+				font-size: 22px;
+				/* 跟随顶栏文字色，浅色背景下由 textColor 统一控制 */
+				color: inherit;
+			}
+
+			/* 触屏设备的粘滞 hover 会让图标按钮一直保留悬浮底色，这里只在可悬停设备生效 */
+			@media (hover: hover) {
+				&:hover {
+					background-color: @headerRHover;
+				}
+			}
+		}
+
+		.headerRMsgIco {
+			position: relative;
+
+			/*
+			 * 图标自身作为定位参照，红点不依赖外层 40px 圆形按钮。
+			 * 图标字体各字形的字宽与墨迹范围不同，换成新的消息图标后，
+			 * 以外层按钮为参照会让红点偏离图标视觉右上角；以图标盒子为参照则始终贴合。
+			 * line-height: 1 让图标盒子等于字号（22px），与字形 em 框基本一致。
+			 */
+			& i {
+				position: relative;
+				line-height: 1;
+			}
+
+			.headerRMsgDot {
+				position: absolute;
+				/* 红点中心落在图标右上角，一半压住图标、一半落在按钮底色上，是标准的角标位置 */
+				top: -4px;
+				right: -4px;
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background-color: @errorColor;
+			}
+		}
+
+		.headerRQuickTip {
+			top: calc(100% + 8px);
+			left: 50%;
+			transform: translateX(-50%);
+			/* 标题长短不一，用弹性宽度并限制上限 */
+			width: auto;
+			min-width: 120px;
+			max-width: 200px;
+			height: 32px;
+			line-height: 32px;
+			padding: 0 12px;
+			box-sizing: border-box;
+			text-align: center;
+
+			/* 省略放在文字节点上，气泡本体不能 overflow: hidden，否则会裁掉 ::after 透明桥接区导致悬浮闪烁 */
+			.headerRQuickTipTxt {
+				display: block;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+		}
+
+		/* 触屏与键盘场景由点击切换展开，与悬停展开共用同一套显隐过渡 */
+		&.headerROpen {
+			.headerRPop {
+				transition:
+					opacity 0.2s,
+					visibility 0.2s;
+				visibility: visible;
+				opacity: 1;
+			}
+		}
+
+		/* 仅鼠标可悬停的设备用 hover 展开，触屏设备的粘滞 hover 会与点击切换冲突 */
+		@media (hover: hover) {
+			&:hover {
+				.headerRPop {
+					/* 显示时不延迟 */
+					transition:
+						opacity 0.2s,
+						visibility 0.2s;
+					visibility: visible;
+					opacity: 1;
+				}
+			}
+		}
+	}
+
+	/* 折叠菜单入口：菜单放不下时收进工具栏的下拉面板 */
+	.headerRMenu {
+		.headerRMenuPop {
+			/* 与触发图标右对齐，避免靠右侧时面板超出可视区域 */
+			right: 0;
+			left: auto;
+			transform: none;
+			min-width: 140px;
+			max-width: 240px;
+			/* 上下留内边距，选项 hover 底色不贴面板边缘 */
+			padding: 4px 0;
+			box-sizing: border-box;
+			/* 仅靠投影区分层次，不要边框 */
+			border: none;
+
+			/* 滚动放在内层，气泡本体的 ::after 透明桥接区不能被 overflow 裁剪，否则悬停穿越间隙时闪烁 */
+			.headerRMenuPopList {
+				max-height: 320px;
+				overflow-y: auto;
+			}
+		}
+
+		.headerRMenuPopItem {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			.headerRMenuPopIco {
+				margin-right: 6px;
+				font-size: 16px;
+				line-height: 1;
+				flex: none;
+			}
+
+			/* 文字节点单独承载省略，图标不被压缩 */
+			> span {
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+		}
+	}
+
+	.headerRLang {
+		.headerRLangCur {
+			height: 32px;
+			padding: 0 10px;
+			box-sizing: border-box;
+			/* 深色顶栏上用低透明度描边，只勾勒轮廓，不抢视觉 */
+			border: 1px solid rgba(255, 255, 255, 0.25);
+			border-radius: 4px;
+			display: flex;
+			align-items: center;
+			cursor: pointer;
+			transition: border-color 0.2s;
+
+			@media (hover: hover) {
+				&:hover {
+					background-color: @headerRHover;
+					border-color: rgba(255, 255, 255, 0.4);
+				}
+			}
+
+			.headerRLangTxt {
+				font-size: 14px;
+				white-space: nowrap;
+			}
+
+			.headerRLangArrow {
+				margin-left: 4px;
+				/* 箭头旋转需块级盒，且与面板显隐同步过渡 */
+				display: inline-block;
+				transition: transform 0.2s;
+			}
+		}
+
+		.headerRLangPop {
+			/* 与语言切换下拉框右对齐，避免居中偏移 */
+			right: 0;
+			left: auto;
+			transform: none;
+			min-width: 100px;
+			/* 上下留内边距，选项 hover 底色不贴面板边缘，避免覆盖圆角 */
+			padding: 4px 0;
+			box-sizing: border-box;
+			/* 仅靠投影区分层次，不要边框 */
+			border: none;
+		}
+
+		/* 面板展开时箭头翻转朝上，点击切换与悬停展开都保持该状态 */
+		&.headerROpen {
+			.headerRLangArrow {
+				transform: rotate(180deg);
+			}
+		}
+
+		/* 面板出现时箭头翻转朝上，鼠标停留在面板上仍保持展开状态 */
+		@media (hover: hover) {
+			&:hover {
+				.headerRLangArrow {
+					transform: rotate(180deg);
+				}
+			}
+		}
+	}
+
+	.headerRUser {
+		position: relative;
+		margin-left: 17px;
+		display: flex;
+		align-items: center;
+		cursor: pointer;
+
+		.headerRUserAvatar {
+			width: 40px;
+			height: 40px;
+			border-radius: 20px;
+			object-fit: cover;
+			background-color: #fff;
+		}
+
+		.headerRUserName {
+			margin-left: 12px;
+			max-width: 120px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.headerRUserArrow {
+			margin-left: 6px;
+			/* 箭头旋转需块级盒，且与面板显隐同步过渡 */
+			display: inline-block;
+			transition: transform 0.2s;
+		}
+
+		.headerRUserPop {
+			top: calc(100% + 8px);
+			right: 0;
+			left: auto;
+			transform: none;
+			/* 面板项文案长度不定，用弹性宽度并限制上限，超长文字省略 */
+			width: auto;
+			min-width: 120px;
+			max-width: 220px;
+			/* 仅靠投影区分层次，不要边框 */
+			border: none;
+
+			/* 面板不止一项时与国际化面板保持一致：上下留内边距，选项 hover 底色不贴面板边缘 */
+			&.headerRUserPopMulti {
+				padding: 4px 0;
+				box-sizing: border-box;
+
+				/* 多项时退出登录与插槽项一致保留悬浮底色，覆盖单项时去掉底色的规则 */
+				.headerRPopItem.headerRLogout:hover {
+					background-color: #f4f4f4;
+				}
+			}
+		}
+
+		/* 点击切换展开时与悬停展开保持一致的面板与箭头状态 */
+		&.headerROpen {
+			.headerRUserPop {
+				transition:
+					opacity 0.2s,
+					visibility 0.2s;
+				visibility: visible;
+				opacity: 1;
+			}
+
+			.headerRUserArrow {
+				transform: rotate(180deg);
+			}
+		}
+
+		/* 仅鼠标可悬停的设备用 hover 展开，触屏设备的粘滞 hover 会与点击切换冲突 */
+		@media (hover: hover) {
+			&:hover {
+				.headerRUserPop {
+					/* 显示时不延迟 */
+					transition:
+						opacity 0.2s,
+						visibility 0.2s;
+					visibility: visible;
+					opacity: 1;
+				}
+
+				/* 面板出现时箭头翻转朝上，鼠标停留在面板上仍保持展开状态 */
+				.headerRUserArrow {
+					transform: rotate(180deg);
+				}
+			}
+		}
+	}
+
+	.headerRPop {
+		position: absolute;
+		z-index: 3000;
+		top: calc(100% + 8px);
+		left: 50%;
+		transform: translateX(-50%);
+		background-color: #fff;
+		border: 1px solid #dadce0;
+		border-radius: 4px;
+		/* 外投影营造悬浮感，内白色高光让面板表面更有质感 */
+		box-shadow:
+			0 8px 20px 1px rgba(0, 0, 0, 0.16),
+			inset 0 1px 2px 1px rgba(255, 255, 255, 0.99);
+		color: @textColor;
+		visibility: hidden;
+		opacity: 0;
+		/* 隐藏时延迟收起，给鼠标从触发元素移入气泡预留时间，避免穿越 8px 间隙时气泡闪烁 */
+		transition:
+			opacity 0.2s 0.15s,
+			visibility 0.2s 0.15s;
+
+		/* 透明桥接区，填补气泡与触发元素之间的 8px 间隙，鼠标穿越间隙时 hover 不中断，气泡不会闪烁 */
+		&::after {
+			content: '';
+			position: absolute;
+			/* 向上多延伸 2px，跨过气泡 1px 边框与亚像素误差，保证间隙无死区 */
+			top: -10px;
+			left: 0;
+			right: 0;
+			height: 10px;
+		}
+
+		.headerRPopItem {
+			height: 32px;
+			line-height: 32px;
+			padding: 0 12px;
+			text-align: center;
+			white-space: nowrap;
+			/* 文案超长时省略，避免撑破面板或溢出白色气泡 */
+			overflow: hidden;
+			text-overflow: ellipsis;
+			cursor: pointer;
+
+			&:hover {
+				background-color: #f4f4f4;
+				color: @headerRBlue;
+			}
+
+			&.active {
+				color: @headerRBlue;
+			}
+
+			&.headerRLogout:hover {
+				background-color: transparent;
+			}
+		}
+
+		&.headerRQuickCard {
+			top: calc(100% + 8px);
+			left: 50%;
+			transform: translateX(-50%);
+			/*
+			 * 面板内至少三个入口（≤2 个时走独立图标分支），固定一行三个的宽度：
+			 * 3 * 108px + 左右内边距 2 * 10px = 344px，第四个起换行
+			 */
+			width: 344px;
+			padding: 10px;
+			box-sizing: border-box;
+			display: flex;
+			flex-wrap: wrap;
+			/* 换行后的入口左起排列，与首行对齐 */
+			justify-content: flex-start;
+			border-radius: 8px;
+			/* 去掉基础气泡的 1px 边框，否则 box-sizing 下内容区少 2px，三个入口放不下一行 */
+			border: none;
+
+			/* 面板顶部三角箭头，指向触发的图标，与图标居中对齐 */
+			&::before {
+				content: '';
+				position: absolute;
+				top: -7px;
+				left: 50%;
+				margin-left: -7px;
+				width: 0;
+				height: 0;
+				border-width: 0 7px 7px;
+				border-style: solid;
+				border-color: transparent transparent #fff;
+			}
+
+			.headerRQuickCardItem {
+				width: 108px;
+				height: 80px;
+				padding: 0 4px;
+				box-sizing: border-box;
+				border-radius: 4px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+
+				&:hover {
+					.headerRQuickCardIco {
+						opacity: 0.85;
+					}
+
+					.headerRQuickCardTxt {
+						color: @headerRBlue;
+					}
+				}
+
+				.headerRQuickCardIco {
+					width: 48px;
+					height: 48px;
+					border-radius: 12px;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					color: #fff;
+
+					/* 图标既可能是本库 iconfont、宿主自有 iconfont，也可能是 view-design 内置图标，统一用标签选择器覆盖 */
+					& i {
+						font-size: 19px;
+						color: #fff;
+					}
+				}
+
+				&:nth-child(4n + 1) .headerRQuickCardIco {
+					background-color: #567ad5;
+				}
+
+				&:nth-child(4n + 2) .headerRQuickCardIco {
+					background-color: #745ed1;
+				}
+
+				&:nth-child(4n + 3) .headerRQuickCardIco {
+					background-color: #565edc;
+				}
+
+				&:nth-child(4n + 4) .headerRQuickCardIco {
+					background-color: #e69172;
+				}
+
+				.headerRQuickCardTxt {
+					margin-top: 6px;
+					max-width: 100%;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+					font-size: 14px;
+					color: #333;
+				}
+			}
+		}
+	}
+}

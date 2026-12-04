@@ -2,7 +2,7 @@
 	<div id="app">
 		<header class="appHead" v-show="!fullScreen">
 			<svg class="icon brandR" aria-hidden="true">
-				<use xlink:href="#icon-letter-R"></use>
+				<use xlink:href="#icon-r-letter-R"></use>
 			</svg>
 			<hello-r />
 			<SetLang class="fr" />

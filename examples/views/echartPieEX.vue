@@ -7,7 +7,7 @@
 				<echart :config="dataOne" name="dataOne" ref="dataOne" widthT="calc(30% - 20px)" heightT="480px" theme="dark" />
 				<!--南丁格尔玫瑰图并且可以动态设置数据图-->
 				<div class="setItem">
-					<i @click="openSet()" class="iconfont icon-set"></i>
+					<Icon type="md-settings" class="setIco" @click="openSet()" />
 					<echart
 						:config="dataTwo"
 						:name="showDataName"
@@ -409,7 +409,7 @@
 		overflow: hidden;
 		float: left;
 		width: 40%;
-		.iconfont {
+		.setIco {
 			position: absolute;
 			right: 12%;
 			top: -5px;

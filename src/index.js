@@ -19,6 +19,7 @@ import checkboxGroupTwoClass from './components/checkboxGroupTwoClass/checkboxGr
 import checkboxGroupThreeClass from './components/checkboxGroupThreeClass/checkboxGroupThreeClass.vue'
 import fullScreenPop from './components/fullScreenPop/fullScreenPop.vue'
 import headerBt from './components/headerBt/headerBt.vue'
+import headerR from './components/headerR/headerR.vue'
 import formR from './components/formR/formR.vue'
 import formModal from './components/formModal/formModal.vue'
 import customModal from './components/customModal/customModal.vue'
@@ -121,6 +122,7 @@ const components = {
 	checkboxGroupThreeClass,
 	fullScreenPop,
 	headerBt,
+	headerR,
 	formR,
 	formModal,
 	customModal,

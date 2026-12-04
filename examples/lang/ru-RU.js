@@ -4,6 +4,11 @@ export default {
 		login: 'Войти',
 		loginInfo: 'Пожалуйста, введите имя пользователя и пароль',
 		name: 'Имя пользователя',
-		password: 'Пароль'
+		password: 'Пароль',
+		headerRHome: 'Главная',
+		headerROrder: 'Заказ',
+		headerRHelp: 'Центр помощи',
+		headerRAdmin: 'Управление',
+		headerRDoc: 'Документы компонентов'
 	}
 }

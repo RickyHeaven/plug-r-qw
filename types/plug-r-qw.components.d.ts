@@ -13,3 +13,5 @@ export {AsyncCascader} from "./async-cascader"
 export {BtTablePage, TableColumnR} from "./bt-table-page"
 
 export {FormR, FormItem, Option} from "./form-r"
+
+export {HeaderR, HeaderRMenuItem, HeaderRQuickEntry, HeaderRUserInfo} from "./header-r"

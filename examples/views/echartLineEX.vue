@@ -11,7 +11,7 @@
 				<echart :config="dataThree" name="dataThree" ref="dataThree" widthT="calc(50% - 20px)" heightT="360px" />
 				<!--可动态控制显示垂直折线图-->
 				<div class="setItem">
-					<i @click="openSet()" class="iconfont icon-set"></i>
+					<Icon type="md-settings" class="setIco" @click="openSet()" />
 					<echart :config="dataFour" :name="showDataName" :ref="showDataName" widthT="100%" heightT="360px" />
 				</div>
 				<!--动态设置勾选弹框-->
@@ -622,7 +622,7 @@
 		overflow: hidden;
 		float: left;
 		width: 50%;
-		.iconfont {
+		.setIco {
 			position: absolute;
 			right: 8%;
 			top: 0;
