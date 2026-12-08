@@ -17,7 +17,13 @@
 				@quick-entry-click="onQuickEntryClick"
 				@logout="onLogout"
 				@lang-change="onLangChange"
-			/>
+			>
+				<template #background>
+					<div class="headerBg">
+						<div class="bgDeco" />
+					</div>
+				</template>
+			</headerR>
 		</div>
 		<div class="headerRDemoItem headerRDemoNarrow">
 			<headerR
@@ -92,6 +98,76 @@
 		.headerRDemoNarrow {
 			width: 480px;
 			border: 1px dashed #dcdee2;
+		}
+
+		/* 通过 background 插槽替换默认背景 */
+		.headerBg {
+			position: absolute;
+			left: 0;
+			top: 0;
+			right: 0;
+			bottom: 0;
+			z-index: 0;
+			background-color: #004e98;
+			background-image:
+				linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 62%),
+				radial-gradient(200px 160px at 6% 50%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%),
+				radial-gradient(460px 280px at 96% 130%, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 72%),
+				linear-gradient(115deg, transparent 54%, rgba(255, 255, 255, 0.07) 54%),
+				linear-gradient(115deg, transparent 68%, rgba(255, 255, 255, 0.05) 68%),
+				linear-gradient(115deg, rgba(0, 0, 0, 0.12) 0 10%, transparent 10%),
+				repeating-linear-gradient(
+					115deg,
+					rgba(255, 255, 255, 0.045) 0,
+					rgba(255, 255, 255, 0.045) 1px,
+					transparent 1px,
+					transparent 28px
+				),
+				linear-gradient(100deg, #0b63ad 0%, #004e98 46%, #00386f 100%);
+			background-repeat: no-repeat;
+			box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+
+			.bgDeco {
+				position: absolute;
+				left: 0;
+				top: 0;
+				right: 0;
+				bottom: 0;
+				overflow: hidden;
+				pointer-events: none;
+				z-index: -1;
+
+				&::before,
+				&::after {
+					content: '';
+					position: absolute;
+					pointer-events: none;
+				}
+
+				&::before {
+					right: 28%;
+					top: -96px;
+					width: 220px;
+					height: 220px;
+					border-radius: 50%;
+					border: 2px solid rgba(255, 255, 255, 0.16);
+					background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 65%);
+					box-shadow:
+						0 0 0 24px rgba(255, 255, 255, 0.06),
+						0 0 0 58px rgba(255, 255, 255, 0.035);
+				}
+
+				&::after {
+					right: 40%;
+					bottom: -54px;
+					width: 110px;
+					height: 110px;
+					border-radius: 12px;
+					transform: rotate(45deg);
+					background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 72%);
+					box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+				}
+			}
 		}
 	}
 </style>
