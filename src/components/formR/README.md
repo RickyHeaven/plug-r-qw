@@ -67,6 +67,8 @@
 
 - itemWidth 数字，表单项内容宽度，用于行内表单，默认：`200`
 
+- uploadUrl 字符串，type 为 upload 的表单项默认的上传接口地址（远程上传到服务器时）；表单项自身配置了 `url` 时以表单项的 `url` 为准，未配置时依次取该属性、`window.g.mgrURL + '/web/v1/fsc/file'`，都没有时为 `'/file'`，默认：`''`
+
 - inline 布尔对象，是否为行内表单，默认：`false`
 
 - teamClass 字符串，分组表单-组容器的 class，用于布局和样式控制，默认：`formTeamBox`

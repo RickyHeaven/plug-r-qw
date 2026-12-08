@@ -3,9 +3,11 @@
 <!--HeaderR 通用顶部导航，logo通过插槽接入，系统名、菜单、用户信息通过属性传入，国际化、消息、快捷入口、下载可按需展示-->
 
 <template>
-	<div class="headerR" ref="headerRoot" :style="{ height: heightStyle, color: textColor }">
+	<div class="headerR" ref="headerRoot" :style="{ height: heightStyle, color: textColor, zIndex: zIndex }">
 		<slot name="background">
-			<div class="headerRBg" :style="bgStyle"></div>
+			<div class="headerRBg" :class="{ headerRBgSolid: !!bgColor }" :style="bgStyle">
+				<span v-if="!bgColor" class="headerRBgSheen"></span>
+			</div>
 		</slot>
 
 		<div class="headerRBody" ref="bodyRef">
@@ -238,6 +240,11 @@
 			textColor: {
 				type: String,
 				default: '#fff'
+			},
+			zIndex: {
+				/*顶栏层级，用于调整组件及其弹出面板的叠放顺序，避免被其他元素遮蔽或点击穿透*/
+				type: [Number, String],
+				default: 100
 			},
 			showUser: {
 				type: Boolean,

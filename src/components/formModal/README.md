@@ -30,6 +30,8 @@
 
 - btnLoading 布尔对象，提交按钮显示 loading，默认：`false`
 
+- uploadUrl 字符串，弹框内 type 为 upload 的表单项默认的上传接口地址（远程上传到服务器时），优先级同 FormR 的 `uploadUrl`，表单项自身配置的 `url` 优先，默认：`''`
+
 ### 事件
 
 - on-submit 表单提交（弹框底栏确定按钮被点击也会触发）事件，会返回表单收集的值

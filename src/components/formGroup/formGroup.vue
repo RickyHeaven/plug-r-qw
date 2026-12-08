@@ -13,6 +13,7 @@
 			:item-width="itemWidth"
 			:btnLoading="btnLoading"
 			:disabled="disabled"
+			:upload-url="uploadUrl"
 			@on-submit="onSubmit"
 		>
 			<template #[item?.slotName]="{ valGroup }" v-for="item in formDataC">
@@ -106,6 +107,11 @@
 				/*组件禁用（只展示信息）*/
 				type: Boolean,
 				default: false
+			},
+			uploadUrl: {
+				/*上传文件的服务器接口地址，表单项未配置url时作为默认值*/
+				type: String,
+				default: ''
 			}
 		},
 		data() {

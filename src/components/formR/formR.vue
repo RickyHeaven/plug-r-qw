@@ -29,7 +29,7 @@
 					:label-width="labelWidth"
 					:item-width="itemWidth"
 					:mgr-url="mgrUrl"
-					:upload-url="uploadUrl"
+					:upload-url="uploadUrlT"
 					@item-change="itemChange"
 					@re-validate="reValidateAndChangeHandle"
 					@clear-temp-key-item="clearTempKeyItem"
@@ -57,7 +57,7 @@
 				:label-width="labelWidth"
 				:item-width="itemWidth"
 				:mgr-url="mgrUrl"
-				:upload-url="uploadUrl"
+				:upload-url="uploadUrlT"
 				@item-change="itemChange"
 				@re-validate="reValidateAndChangeHandle"
 				@clear-temp-key-item="clearTempKeyItem"
@@ -197,6 +197,11 @@
 				/*分组表单-组容器class*/
 				type: String,
 				default: 'formTeamBox'
+			},
+			uploadUrl: {
+				/*上传文件的服务器接口地址，表单项未配置url时作为默认值*/
+				type: String,
+				default: ''
 			}
 		},
 		data() {
@@ -212,13 +217,15 @@
 				hiddenKeys: [] /*通过 setItemToValGroup 直接存入valGroup的字段*/,
 				showLoading: false,
 				formReRenderKey: Math.floor(Math.random() * 100000000 + 1000) /*刷新表单*/,
-				uploadUrl: window?.g?.mgrURL
-					? window.g.mgrURL + '/web/v1/fsc/file'
-					: '/file' /*上传组件的文件上传地址，远程上传（直接上传到服务器）时，如果没设置，则用该地址*/,
 				debounceCount: false
 			}
 		},
 		computed: {
+			/*上传组件的文件上传地址，远程上传（直接上传到服务器）时：表单项配置了url时用表单项的url，
+			未配置时用组件的uploadUrl属性，都未设置时用window.g.mgrURL拼接的默认地址*/
+			uploadUrlT() {
+				return this.uploadUrl || (window?.g?.mgrURL ? window.g.mgrURL + '/web/v1/fsc/file' : '/file')
+			},
 			formTeam() {
 				return Array.isArray(_.head(this.formData))
 			},

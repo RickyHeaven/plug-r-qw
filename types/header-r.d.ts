@@ -75,6 +75,9 @@ export class HeaderR extends Vue {
   /*顶栏文字与图标颜色*/
   textColor?: string
 
+  /*顶栏层级，用于调整组件及其弹出面板的叠放顺序*/
+  zIndex?: number | string
+
   /*是否展示用户信息与用户下拉*/
   showUser?: boolean
 

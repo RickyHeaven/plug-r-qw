@@ -197,6 +197,9 @@ export class FormR extends Vue {
 
   teamClass?: string
 
+  /*type为upload的表单项默认的上传接口地址，表单项url优先*/
+  uploadUrl?: string
+
   showLongOkBt?: boolean
 
   longOkBtTxt?: string

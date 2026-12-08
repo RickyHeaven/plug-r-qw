@@ -9,6 +9,7 @@
 
 .headerR {
 	position: relative;
+	/* 顶栏整体层级由组件的 zIndex 属性通过内联样式统一设置（默认 100），此处不再重复定义 z-index */
 	width: 100%;
 	box-sizing: border-box;
 	color: #fff;
@@ -20,13 +21,87 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
+		/* 装饰层超出头部边界的部分（斜向光晕、扫光）都在此裁掉，且不响应鼠标事件 */
+		overflow: hidden;
+		pointer-events: none;
 		background-color: @headerRBg;
 		background-image:
-			radial-gradient(circle 70px at 36% 108%, rgba(255, 255, 255, 0.1) 99%, transparent 100%),
-			linear-gradient(78deg, transparent 0 60%, rgba(255, 255, 255, 0.14) 60% 61.2%, transparent 61.2%),
-			linear-gradient(100deg, transparent 0 60%, rgba(255, 255, 255, 0.1) 60% 61%, transparent 61%),
-			linear-gradient(100deg, transparent 0 72%, rgba(255, 255, 255, 0.05) 72% 100%),
-			radial-gradient(ellipse 45% 170% at 100% 0%, rgba(0, 0, 0, 0.13), transparent 70%);
+			/* 顶部一道极细冷光，给头部一个清晰的受光边 */
+			linear-gradient(180deg, rgba(210, 240, 255, 0.18) 0, rgba(210, 240, 255, 0) 1px),
+			/* 底部内侧青色泛光，光从底边透进来 */
+			linear-gradient(0deg, rgba(110, 200, 255, 0.2) 0, rgba(110, 200, 255, 0) 5px),
+			/* 左侧品牌区冷光聚焦，logo 处最亮 */
+			radial-gradient(115% 200% at -8% 45%, rgba(58, 150, 255, 0.28) 0%, rgba(58, 150, 255, 0) 55%),
+			/* 右侧工具区弱冷光，避免右端发死 */
+			radial-gradient(85% 190% at 103% 60%, rgba(0, 215, 255, 0.14) 0%, rgba(0, 215, 255, 0) 60%),
+			/* 右端渐隐压暗，纯平滑过渡不留分界 */
+			linear-gradient(75deg, rgba(0, 0, 0, 0) 0 55%, rgba(0, 0, 0, 0.26) 100%),
+			/* 细密斜纹肌理，压在光影之下，被光晕自然柔化 */
+			repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, rgba(255, 255, 255, 0) 1px 9px),
+			/* 主体：左亮右深的一段连续渐变 */
+			linear-gradient(90deg, #0a3f6b 0%, #125a96 20%, #0f4f86 44%, #0a3c68 68%, #072c4c 88%, #04192d 100%);
+
+		/* 传入 bgColor 时是纯色背景，不再叠加任何装饰图层 */
+		&:not(.headerRBgSolid) {
+			/* 一道横跨中部的柔和斜向光晕，两端自然消散，没有硬棱线 */
+			&::before {
+				content: '';
+				position: absolute;
+				top: -55%;
+				left: -10%;
+				right: -10%;
+				height: 210%;
+				background: linear-gradient(
+					104deg,
+					rgba(150, 210, 255, 0) 30%,
+					rgba(150, 210, 255, 0.16) 44%,
+					rgba(226, 245, 255, 0.13) 50%,
+					rgba(150, 210, 255, 0.14) 56%,
+					rgba(150, 210, 255, 0) 70%
+				);
+				transform: skewX(-12deg);
+			}
+
+			/* 底边一道两端渐隐的青色亮线，把头部与下方内容区切开 */
+			&::after {
+				content: '';
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				height: 1px;
+				background: linear-gradient(
+					90deg,
+					rgba(100, 190, 255, 0) 0%,
+					rgba(100, 190, 255, 0.45) 18%,
+					rgba(190, 240, 255, 0.9) 50%,
+					rgba(100, 190, 255, 0.45) 82%,
+					rgba(100, 190, 255, 0) 100%
+				);
+			}
+		}
+
+		/* 缓慢掠过的高光，让静态背景有呼吸感 */
+		.headerRBgSheen {
+			position: absolute;
+			top: -25%;
+			left: -180px;
+			width: 180px;
+			height: 150%;
+			background: linear-gradient(
+				90deg,
+				rgba(160, 220, 255, 0) 0%,
+				rgba(160, 220, 255, 0.15) 50%,
+				rgba(160, 220, 255, 0) 100%
+			);
+			transform: skewX(-20deg);
+			animation: headerRSheen 11s ease-in-out infinite;
+			will-change: transform, opacity;
+
+			@media (prefers-reduced-motion: reduce) {
+				display: none;
+			}
+		}
 	}
 
 	.headerRBody {
@@ -464,7 +539,12 @@
 
 	.headerRPop {
 		position: absolute;
-		z-index: 3000;
+		/*
+		 * 顶栏层级由 zIndex 属性统一控制，并已形成独立层叠上下文，
+		 * 面板只需在本组件内部高于其它元素（父级 .headerRBody 已为 z-index: 1），
+		 * 无需再用大数值去抢占页面层级，避免层级在组件内外两处定义
+		 */
+		z-index: 2;
 		top: calc(100% + 8px);
 		left: 50%;
 		transform: translateX(-50%);
@@ -617,5 +697,26 @@
 				}
 			}
 		}
+	}
+}
+
+/* 默认背景的扫光动画：一道高光从左到右缓慢掠过，首尾淡入淡出 */
+@keyframes headerRSheen {
+	0% {
+		transform: translateX(0) skewX(-20deg);
+		opacity: 0;
+	}
+	10% {
+		opacity: 0.9;
+	}
+	55% {
+		opacity: 0.9;
+	}
+	78% {
+		opacity: 0;
+	}
+	100% {
+		transform: translateX(calc(100vw + 360px)) skewX(-20deg);
+		opacity: 0;
 	}
 }
