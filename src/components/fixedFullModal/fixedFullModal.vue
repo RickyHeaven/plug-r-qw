@@ -14,7 +14,7 @@
 		:closable="false"
 	>
 		<template #header>
-			<div class="headerR">
+			<div class="fixedFullModalHeaderR">
 				<span>{{ title }}</span>
 				<Icon class="closeIcoR" type="ios-close" size="40" title="close" @click="close" />
 			</div>
